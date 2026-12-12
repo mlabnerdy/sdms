@@ -1,0 +1,534 @@
+/* =========================================================
+   SCHOOL DATA MANAGEMENT SYSTEM
+   NAVBAR / HEADER
+   Blue & White Theme
+   ========================================================= */
+
+
+/* ---------------------------------------------------------
+   BODY
+   --------------------------------------------------------- */
+
+.sdms-body {
+    background: #7290b7;
+
+    color: var(--ui-text);
+
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Roboto,
+        Arial,
+        sans-serif;
+}
+
+
+/* ---------------------------------------------------------
+   NAVBAR
+   --------------------------------------------------------- */
+
+.sdms-navbar {
+    min-height: 72px;
+
+    background: var(--ui-surface-alt);
+
+    border-bottom: 1px solid var(--ui-border);
+
+    box-shadow:
+        0 2px 10px rgba(15, 55, 100, 0.05);
+
+    z-index: 1000;
+}
+
+
+/* ---------------------------------------------------------
+   BRAND
+   --------------------------------------------------------- */
+
+.sdms-brand {
+    display: flex;
+
+    align-items: center;
+
+    gap: 11px;
+
+    color: var(--ui-text) !important;
+
+    text-decoration: none;
+
+    margin-right: 30px;
+}
+
+
+.sdms-brand:hover {
+    color: var(--ui-accent) !important;
+}
+
+
+/* Brand icon */
+
+.sdms-brand-icon {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    background: var(--ui-tint-soft);
+
+    color: var(--ui-accent);
+
+    border: 1px solid var(--ui-tint-border);
+
+    border-radius: 11px;
+
+    font-size: 20px;
+
+    flex-shrink: 0;
+}
+
+
+/* Brand text */
+
+.sdms-brand-text {
+    display: flex;
+
+    flex-direction: column;
+
+    line-height: 1.1;
+}
+
+
+.brand-title {
+    font-size: 16px;
+
+    font-weight: 700;
+
+    color: var(--ui-text);
+}
+
+
+.brand-subtitle {
+    margin-top: 3px;
+
+    font-size: 11px;
+
+    font-weight: 500;
+
+    color: var(--ui-text);
+}
+
+
+/* ---------------------------------------------------------
+   NAVIGATION
+   --------------------------------------------------------- */
+
+.sdms-nav {
+    gap: 5px;
+}
+
+
+.sdms-nav-link {
+    position: relative;
+
+    display: flex !important;
+
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 10px 14px !important;
+
+    border-radius: 9px;
+
+    color: var(--ui-text) !important;
+
+    font-size: 14px;
+
+    font-weight: 500;
+
+    transition:
+        color 0.2s ease,
+        background 0.2s ease;
+}
+
+
+/* Icons */
+
+.sdms-nav-link i {
+    font-size: 16px;
+
+    color: var(--ui-text);
+
+    transition: color 0.2s ease;
+}
+
+
+/* Hover */
+
+.sdms-nav-link:hover {
+    background: var(--ui-tint-soft);
+
+    color: var(--ui-accent) !important;
+}
+
+
+.sdms-nav-link:hover i {
+    color: var(--ui-accent);
+}
+
+
+/* Active */
+
+.sdms-nav-link.active {
+    background: var(--ui-tint-soft);
+
+    color: var(--ui-accent) !important;
+
+    font-weight: 600;
+}
+
+
+.sdms-nav-link.active i {
+    color: var(--ui-accent);
+}
+
+
+/* Active indicator */
+
+.sdms-nav-link.active::after {
+    content: "";
+
+    position: absolute;
+
+    left: 50%;
+
+    bottom: -11px;
+
+    transform: translateX(-50%);
+
+    width: 22px;
+
+    height: 3px;
+
+    border-radius: 5px;
+
+    background: #0d6efd;
+}
+
+
+/* ---------------------------------------------------------
+   USER AREA
+   --------------------------------------------------------- */
+
+.sdms-user-area {
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+}
+
+
+/* User */
+
+.sdms-user {
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+}
+
+
+/* User icon */
+
+.sdms-user-icon {
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: var(--ui-tint-soft);
+
+    color: var(--ui-accent);
+
+    font-size: 16px;
+}
+
+
+/* User text */
+
+.sdms-user-info {
+    display: flex;
+
+    flex-direction: column;
+
+    line-height: 1.2;
+}
+
+
+.sdms-user-label {
+    font-size: 10px;
+
+    color: var(--ui-muted);
+}
+
+
+.sdms-user-name {
+    max-width: 150px;
+
+    margin-top: 3px;
+
+    color: var(--ui-text);
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+}
+
+
+/* ---------------------------------------------------------
+   DIVIDER
+   --------------------------------------------------------- */
+
+.sdms-divider {
+    width: 1px;
+
+    height: 32px;
+
+    background: var(--ui-surface-alt);
+}
+
+
+/* ---------------------------------------------------------
+   LOGOUT
+   --------------------------------------------------------- */
+
+.sdms-logout {
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    padding: 8px 13px;
+
+    border: 1px solid var(--ui-tint-border);
+
+    border-radius: 8px;
+
+    color: var(--ui-text);
+
+    background: var(--ui-surface-alt);
+
+    text-decoration: none;
+
+    font-size: 13px;
+
+    font-weight: 500;
+
+    transition:
+        color 0.2s ease,
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+
+.sdms-logout i {
+    font-size: 15px;
+}
+
+
+.sdms-logout:hover {
+    color: #dc3545;
+
+    background: var(--ui-surface-alt);
+
+    border-color: #f1c5ca;
+}
+
+
+/* ---------------------------------------------------------
+   MOBILE TOGGLE
+   --------------------------------------------------------- */
+
+.sdms-toggler {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid var(--ui-tint-border);
+
+    border-radius: 9px;
+
+    color: var(--ui-accent);
+
+    background: var(--ui-surface-alt);
+
+    font-size: 22px;
+}
+
+
+.sdms-toggler:focus {
+    box-shadow:
+        0 0 0 3px rgba(13, 110, 253, 0.10);
+}
+
+
+/* ---------------------------------------------------------
+   MAIN CONTENT
+   --------------------------------------------------------- */
+
+.sdms-main {
+    min-height: calc(100vh - 72px);
+}
+
+
+/* ---------------------------------------------------------
+   RESPONSIVE
+   --------------------------------------------------------- */
+
+@media (max-width: 991.98px) {
+
+    .sdms-navbar {
+        min-height: 64px;
+    }
+
+
+    .sdms-brand {
+        margin-right: 0;
+    }
+
+
+    .sdms-nav {
+        gap: 3px;
+
+        padding-top: 15px;
+    }
+
+
+    .sdms-nav-link {
+        padding: 11px 14px !important;
+    }
+
+
+    .sdms-nav-link.active::after {
+        display: none;
+    }
+
+
+    .sdms-user-area {
+        margin-top: 12px;
+
+        padding: 15px 0;
+
+        border-top: 1px solid var(--ui-border);
+
+        justify-content: space-between;
+    }
+
+
+    .sdms-user {
+        flex: 1;
+    }
+
+
+    .sdms-user-name {
+        max-width: 220px;
+    }
+
+}
+
+
+/* ---------------------------------------------------------
+   MOBILE
+   --------------------------------------------------------- */
+
+@media (max-width: 575.98px) {
+
+    .sdms-brand-text {
+        display: none;
+    }
+
+
+    .sdms-brand {
+        margin-right: auto;
+    }
+
+
+    .sdms-brand-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+
+    .sdms-user-info {
+        display: none;
+    }
+
+
+    .sdms-user-area {
+        gap: 10px;
+    }
+
+
+    .sdms-divider {
+        display: none;
+    }
+
+
+    .sdms-user {
+        flex: 0;
+    }
+
+
+    .sdms-logout {
+        flex: 1;
+
+        justify-content: center;
+    }
+
+
+    .sdms-main {
+        padding-top: 20px !important;
+    }
+
+}
+
+html,
+body {
+    min-height: 100%;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1 0 auto;
+}
+
+footer {
+    flex-shrink: 0;
+}

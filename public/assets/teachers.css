@@ -1,0 +1,281 @@
+/* =========================================================
+   TEACHER LIST
+========================================================= */
+
+.teachers-add-btn {
+    border-radius: 8px;
+    padding: 9px 16px;
+}
+
+
+/* Search */
+
+.teachers-search-form {
+    align-items: center;
+}
+
+.teachers-search-col {
+    min-width: 320px;
+}
+
+.teachers-search-input {
+    position: relative;
+}
+
+.teachers-search-input i {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--ui-muted);
+    z-index: 2;
+}
+
+.teachers-search-input .form-control {
+    padding-left: 40px;
+    border-radius: 8px;
+    min-height: 42px;
+}
+
+.teachers-search-input .form-control:focus {
+    border-color: var(--ui-accent);
+    box-shadow: 0 0 0 .15rem color-mix(in srgb, var(--ui-accent) 12%, transparent);
+}
+
+.teachers-search-btn,
+.teachers-clear-btn {
+    min-height: 42px;
+    border-radius: 8px;
+}
+
+
+/* Table Header */
+
+.teachers-table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 18px 20px;
+
+    background: var(--ui-surface);
+
+    border: 1px solid var(--ui-border);
+    border-bottom: none;
+
+    border-radius: 10px 10px 0 0;
+}
+
+.teachers-table-icon {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--ui-tint);
+    color: var(--ui-accent);
+
+    border-radius: 10px;
+
+    font-size: 20px;
+}
+
+
+/* Table */
+
+.teachers-table {
+    background: var(--ui-surface);
+    border: 1px solid var(--ui-border);
+}
+
+.teachers-table thead th {
+    background: var(--ui-surface-alt);
+    color: var(--ui-muted);
+
+    font-size: 13px;
+    font-weight: 600;
+
+    padding: 14px 16px;
+
+    white-space: nowrap;
+
+    border-bottom: 1px solid var(--ui-border);
+}
+
+.teachers-table tbody td {
+    padding: 15px 16px;
+    border-bottom: 1px solid var(--ui-border-soft);
+}
+
+.teachers-table tbody tr:hover {
+    background: var(--ui-tint-soft);
+}
+
+
+/* Avatar */
+
+.teachers-avatar {
+    width: 46px;
+    height: 46px;
+
+    border-radius: 50%;
+
+    object-fit: cover;
+
+    border: 2px solid var(--ui-border);
+}
+
+.teachers-avatar-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--ui-tint);
+    color: var(--ui-accent);
+
+    font-size: 19px;
+}
+
+
+/* Employee ID */
+
+.teacher-id-badge {
+    display: inline-block;
+
+    padding: 5px 9px;
+
+    background: var(--ui-tint);
+    color: var(--ui-accent);
+
+    border-radius: 6px;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+/* Contact */
+
+.teacher-contact {
+    color: var(--ui-muted);
+    white-space: nowrap;
+}
+
+
+/* Position */
+
+.position-badge {
+    display: inline-block;
+
+    padding: 5px 9px;
+
+    background: var(--ui-border-soft);
+    color: var(--ui-text);
+
+    border-radius: 6px;
+
+    font-size: 13px;
+}
+
+
+/* Plantilla */
+
+.plantilla-badge {
+    display: inline-block;
+
+    padding: 5px 9px;
+
+    background: var(--ui-surface-alt);
+    color: #198754;
+
+    border-radius: 6px;
+
+    font-size: 13px;
+    font-weight: 500;
+}
+
+
+/* Actions */
+
+.teacher-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 5px;
+}
+
+.teacher-actions .btn {
+    border-radius: 6px;
+}
+
+
+/* Empty State */
+
+.teachers-empty-state {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.teachers-empty-icon {
+    width: 64px;
+    height: 64px;
+
+    margin: 0 auto 15px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--ui-tint);
+    color: var(--ui-accent);
+
+    border-radius: 50%;
+
+    font-size: 27px;
+}
+
+
+/* Responsive */
+
+@media (max-width: 768px) {
+
+    .teachers-search-col {
+        min-width: 100%;
+    }
+
+    .teachers-search-btn,
+    .teachers-clear-btn {
+        width: 100%;
+    }
+
+    .teachers-table-header {
+        padding: 15px;
+    }
+
+    .teachers-table {
+        min-width: 900px;
+    }
+
+    .table-responsive {
+        border-radius: 0 0 10px 10px;
+    }
+
+}
+
+
+@media (max-width: 576px) {
+
+    .teachers-add-btn {
+        width: 100%;
+    }
+
+    .teachers-table-header {
+        margin-top: 5px;
+    }
+
+    .teacher-actions {
+        justify-content: flex-start;
+    }
+
+}

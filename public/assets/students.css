@@ -1,0 +1,281 @@
+/* =========================================================
+   TEACHER LIST
+========================================================= */
+
+.students-add-btn {
+    border-radius: 8px;
+    padding: 9px 16px;
+}
+
+
+/* Search */
+
+.students-search-form {
+    align-items: center;
+}
+
+.students-search-col {
+    min-width: 320px;
+}
+
+.students-search-input {
+    position: relative;
+}
+
+.students-search-input i {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--ui-muted);
+    z-index: 2;
+}
+
+.students-search-input .form-control {
+    padding-left: 40px;
+    border-radius: 8px;
+    min-height: 42px;
+}
+
+.students-search-input .form-control:focus {
+    border-color: var(--ui-accent);
+    box-shadow: 0 0 0 .15rem color-mix(in srgb, var(--ui-accent) 12%, transparent);
+}
+
+.students-search-btn,
+.students-clear-btn {
+    min-height: 42px;
+    border-radius: 8px;
+}
+
+
+/* Table Header */
+
+.students-table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 18px 20px;
+
+    background: var(--ui-surface);
+
+    border: 1px solid var(--ui-border);
+    border-bottom: none;
+
+    border-radius: 10px 10px 0 0;
+}
+
+.students-table-icon {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--ui-tint);
+    color: var(--ui-accent);
+
+    border-radius: 10px;
+
+    font-size: 20px;
+}
+
+
+/* Table */
+
+.students-table {
+    background: var(--ui-surface);
+    border: 1px solid var(--ui-border);
+}
+
+.students-table thead th {
+    background: var(--ui-surface-alt);
+    color: var(--ui-muted);
+
+    font-size: 13px;
+    font-weight: 600;
+
+    padding: 14px 16px;
+
+    white-space: nowrap;
+
+    border-bottom: 1px solid var(--ui-border);
+}
+
+.students-table tbody td {
+    padding: 15px 16px;
+    border-bottom: 1px solid var(--ui-border-soft);
+}
+
+.students-table tbody tr:hover {
+    background: var(--ui-tint-soft);
+}
+
+
+/* Avatar */
+
+.students-avatar {
+    width: 46px;
+    height: 46px;
+
+    border-radius: 50%;
+
+    object-fit: cover;
+
+    border: 2px solid var(--ui-border);
+}
+
+.students-avatar-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--ui-tint);
+    color: var(--ui-accent);
+
+    font-size: 19px;
+}
+
+
+/* Employee ID */
+
+.student-id-badge {
+    display: inline-block;
+
+    padding: 5px 9px;
+
+    background: var(--ui-tint);
+    color: var(--ui-accent);
+
+    border-radius: 6px;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+/* Contact */
+
+.student-contact {
+    color: var(--ui-muted);
+    white-space: nowrap;
+}
+
+
+/* Position */
+
+.student-grade-badge {
+    display: inline-block;
+
+    padding: 5px 9px;
+
+    background: var(--ui-border-soft);
+    color: var(--ui-text);
+
+    border-radius: 6px;
+
+    font-size: 13px;
+}
+
+
+/* Plantilla */
+
+.student-year-badge {
+    display: inline-block;
+
+    padding: 5px 9px;
+
+    background: var(--ui-surface-alt);
+    color: #198754;
+
+    border-radius: 6px;
+
+    font-size: 13px;
+    font-weight: 500;
+}
+
+
+/* Actions */
+
+.student-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 5px;
+}
+
+.student-actions .btn {
+    border-radius: 6px;
+}
+
+
+/* Empty State */
+
+.students-empty-state {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.students-empty-icon {
+    width: 64px;
+    height: 64px;
+
+    margin: 0 auto 15px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--ui-tint);
+    color: var(--ui-accent);
+
+    border-radius: 50%;
+
+    font-size: 27px;
+}
+
+
+/* Responsive */
+
+@media (max-width: 768px) {
+
+    .students-search-col {
+        min-width: 100%;
+    }
+
+    .students-search-btn,
+    .students-clear-btn {
+        width: 100%;
+    }
+
+    .students-table-header {
+        padding: 15px;
+    }
+
+    .students-table {
+        min-width: 900px;
+    }
+
+    .table-responsive {
+        border-radius: 0 0 10px 10px;
+    }
+
+}
+
+
+@media (max-width: 576px) {
+
+    .students-add-btn {
+        width: 100%;
+    }
+
+    .students-table-header {
+        margin-top: 5px;
+    }
+
+    .student-actions {
+        justify-content: flex-start;
+    }
+
+}

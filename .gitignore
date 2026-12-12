@@ -1,0 +1,5 @@
+storage/logs/*
+!storage/logs/.gitignore
+storage/uploads/*/*
+!storage/uploads/*/.gitkeep
+.env

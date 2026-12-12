@@ -1,0 +1,274 @@
+/* =========================================================
+   SCHOOL DATA MANAGEMENT SYSTEM - DASHBOARD
+   Clean layout, follows the colors set in Theme Settings.
+   Falls back to the original blue & white theme.
+   ========================================================= */
+
+.sdms-dashboard {
+    /* shared design tokens (see css/theme.css) */
+    --d-primary: var(--ui-accent);
+    --d-tint:    var(--ui-tint);
+    --d-card:    var(--ui-surface);
+    --d-border:  var(--ui-border);
+    --d-text:    var(--ui-text);
+    --d-muted:   var(--ui-muted);
+
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    color: var(--d-text);
+}
+
+.sdms-muted { color: var(--d-muted); margin: 0; }
+.sdms-small { font-size: 13px; }
+
+/* ---------- Page header ---------- */
+.sdms-page-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.sdms-page-title {
+    margin: 0 0 4px;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.sdms-dashboard a.sdms-dash-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 11px 20px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--theme-button, var(--ui-accent));
+    color: var(--theme-on-primary, #ffffff);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    box-shadow: none;
+    transition: opacity .15s ease;
+}
+
+.sdms-dashboard a.sdms-dash-btn:hover { opacity: .9; color: var(--theme-on-primary, #ffffff); }
+
+.sdms-dashboard a.sdms-dash-btn:focus-visible {
+    outline: 2px solid var(--d-primary);
+    outline-offset: 2px;
+}
+
+.sdms-dashboard a.sdms-dash-btn i,
+.sdms-dashboard a.sdms-dash-btn span {
+    color: inherit;
+    margin: 0;
+}
+
+/* ---------- Cards ---------- */
+.sdms-card {
+    background: var(--d-card);
+    border: 1px solid var(--d-border);
+    border-radius: 16px;
+    box-shadow: 0 2px 10px rgba(20, 50, 90, .04);
+    overflow: hidden;
+}
+
+.sdms-card-head {
+    padding: 22px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.sdms-card-title {
+    margin: 0 0 2px;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.sdms-link {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--d-primary);
+    text-decoration: none;
+}
+.sdms-link:hover { text-decoration: underline; }
+
+/* ---------- Statistics ---------- */
+.sdms-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.sdms-stat {
+    padding: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    color: inherit;
+    text-decoration: none;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+a.sdms-stat:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 28px color-mix(in srgb, var(--ui-accent) 10%, transparent);
+    color: inherit;
+}
+
+.sdms-stat-label  { font-size: 14px; font-weight: 600; color: var(--d-muted); }
+.sdms-stat-number { font-size: 34px; font-weight: 700; line-height: 1.15; margin: 6px 0 2px; }
+.sdms-stat-sub    { font-size: 13px; color: var(--d-muted); }
+
+.sdms-stat-icon {
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    border-radius: 14px;
+    background: var(--d-tint);
+    color: var(--d-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+}
+
+/* ---------- Tabs ---------- */
+.sdms-tabs {
+    background: var(--ui-surface-alt);
+    padding: 4px;
+    border-radius: 12px;
+    gap: 4px;
+    flex-wrap: nowrap;
+}
+
+.sdms-tabs .nav-link {
+    padding: 8px 16px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--d-muted);
+    background: transparent;
+    border: 0;
+}
+
+.sdms-tabs .nav-link.active {
+    background: var(--ui-surface);
+    color: var(--ui-text);
+    box-shadow: 0 1px 3px rgba(20, 50, 90, .12);
+}
+
+/* ---------- Table ---------- */
+.sdms-table {
+    margin: 0;
+    min-width: 640px;
+    vertical-align: middle;
+}
+
+.sdms-table thead th {
+    padding: 12px 24px;
+    background: var(--ui-surface-alt);
+    border-top: 1px solid var(--ui-border-soft);
+    border-bottom: 1px solid var(--ui-border-soft);
+    color: var(--d-muted);
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.sdms-table tbody td {
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--ui-border);
+    font-size: 14px;
+}
+
+.sdms-table tbody tr:last-child td { border-bottom: 0; }
+.sdms-table tbody tr:hover { background: var(--ui-tint-soft); }
+
+.sdms-person {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+}
+
+.sdms-avatar {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--d-tint);
+    color: var(--d-primary);
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sdms-pill {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: var(--d-tint);
+    color: var(--d-primary);
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.sdms-empty {
+    padding: 36px 24px;
+    text-align: center;
+    color: var(--d-muted);
+    font-size: 14px;
+    margin: 0;
+}
+
+/* ---------- Boards ---------- */
+.sdms-two {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.sdms-feed {
+    list-style: none;
+    margin: 0;
+    padding: 0 24px 8px;
+}
+
+.sdms-feed li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 0;
+    border-top: 1px solid var(--ui-border);
+}
+
+.sdms-feed-main  { min-width: 0; }
+.sdms-feed-title { font-weight: 600; font-size: 14px; margin-bottom: 2px; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 991.98px) {
+    .sdms-two { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 575.98px) {
+    .sdms-dashboard { gap: 20px; }
+    .sdms-page-title { font-size: 24px; }
+    .sdms-card-head { padding: 18px; }
+    .sdms-stat { padding: 20px; }
+    .sdms-stat-number { font-size: 30px; }
+    .sdms-table thead th,
+    .sdms-table tbody td { padding: 13px 16px; }
+    .sdms-feed { padding: 0 18px 8px; }
+}

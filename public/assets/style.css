@@ -1,0 +1,44 @@
+body { 
+    font-family: Inter, 
+    system-ui, -apple-system,
+     "Segoe UI", sans-serif; 
+    }
+.navbar-brand { 
+    letter-spacing: -.3px; 
+}
+.card { 
+    border: 0; border-radius: 
+    14px; 
+    box-shadow: 0 2px 12px rgba(0,0,0,.05); 
+}
+.stat-card { 
+    min-height: 125px; 
+}
+.avatar { 
+    width: 48px; 
+    height: 48px;
+    object-fit: cover; 
+    border-radius: 50%; 
+}
+.profile-photo { 
+    width: 130px; 
+    height: 130px; 
+    object-fit: cover; 
+    border-radius: 16px; 
+    border: 1px solid var(--ui-border); }
+.table td, .table th { 
+    vertical-align: middle; 
+}
+.form-label { 
+    font-weight: 600; font-size: .9rem; 
+}
+.login-wrap { 
+    min-height: 100vh; 
+    isplay:flex; 
+    align-items:center; 
+    justify-content:center; 
+}
+.login-card { 
+    width: 420px; 
+    max-width: 95vw; 
+}

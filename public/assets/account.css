@@ -1,0 +1,620 @@
+.account-page {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+    box-sizing: border-box;
+}
+
+.account-card {
+    width: 100%;
+    background: var(--ui-surface);
+    border: 1px solid var(--ui-border-soft);
+    border-radius: 14px;
+    padding: 24px;
+    box-sizing: border-box;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+}
+
+.export-grid {
+    width: 100%;
+}
+
+.export-card {
+    width: 100%;
+    height: 100%;
+    min-height: 205px;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    background: var(--ui-surface);
+    border: 1px solid var(--ui-border-soft);
+    border-radius: 12px;
+    box-sizing: border-box;
+}
+
+.export-card p {
+    flex-grow: 1;
+}
+
+.export-card .btn {
+    width: 100%;
+    margin-top: 18px;
+}
+
+/* =========================================================
+   PAGE HEADER
+   ========================================================= */
+
+.account-header {
+    margin-bottom: 24px;
+}
+
+.account-label {
+    display: block;
+    color: var(--ui-accent);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    margin-bottom: 5px;
+}
+
+.account-header h2 {
+    font-size: 26px;
+    color: var(--ui-text);
+}
+
+.account-header p {
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   MAIN CARDS
+   ========================================================= */
+
+.account-card {
+    width: 100%;
+
+    background: var(--ui-surface);
+
+    border: 1px solid var(--ui-border-soft);
+    border-radius: 14px;
+
+    padding: 24px;
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+
+    margin-bottom: 24px;
+}
+
+
+/* =========================================================
+   CARD HEADER
+   ========================================================= */
+
+.account-card-header {
+    width: 100%;
+
+    min-height: 64px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 14px;
+
+    padding-bottom: 18px;
+    margin-bottom: 22px;
+
+    border-bottom: 1px solid var(--ui-border-soft);
+}
+
+.account-card-header h5 {
+    margin: 0 0 4px 0;
+
+    font-size: 17px;
+    font-weight: 700;
+
+    color: var(--ui-text);
+}
+
+.account-card-header p {
+    margin: 0;
+
+    font-size: 13px;
+    color: var(--ui-muted);
+}
+
+
+/* =========================================================
+   HEADER ICON
+   ========================================================= */
+
+.account-icon {
+    width: 46px;
+    height: 46px;
+
+    min-width: 46px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--ui-tint);
+
+    border: 1px solid var(--ui-tint-border);
+
+    border-radius: 10px;
+
+    color: var(--ui-accent);
+
+    font-size: 20px;
+}
+
+/* =========================================================
+   PASSWORD INPUT
+========================================================= */
+
+.password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.password-wrapper .password-input {
+    padding-right: 48px;
+}
+
+.password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 8px;
+
+    transform: translateY(-50%);
+
+    width: 36px;
+    height: 36px;
+
+    border: 0;
+    background: transparent;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--ui-muted);
+
+    cursor: pointer;
+
+    border-radius: 6px;
+
+    z-index: 5;
+}
+
+.password-toggle:hover {
+    background: var(--ui-border-soft);
+    color: var(--ui-accent);
+}
+
+.password-toggle:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--ui-accent) 15%, transparent);
+}
+
+.password-toggle i {
+    font-size: 18px;
+}
+
+/* =========================================================
+   FORM
+   ========================================================= */
+
+.account-card .form-label {
+    display: block;
+
+    margin-bottom: 7px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    color: var(--ui-text);
+}
+
+.account-card .form-control,
+.account-card .form-select {
+    width: 100%;
+
+    height: 42px;
+
+    border: 1px solid var(--ui-border);
+
+    border-radius: 8px;
+
+    padding: 8px 12px;
+
+    font-size: 14px;
+
+    background: var(--ui-surface);
+
+    box-shadow: none;
+}
+
+.account-card textarea.form-control {
+    height: auto;
+    min-height: 100px;
+}
+
+.account-card .form-control:focus,
+.account-card .form-select:focus {
+    border-color: var(--ui-tint-border);
+
+    box-shadow:
+        0 0 0 3px color-mix(in srgb, var(--ui-accent) 10%, transparent);
+}
+
+.account-card .form-control[readonly] {
+    background: var(--ui-surface-alt);
+    color: var(--ui-muted);
+}
+
+
+/* =========================================================
+   SAVE BUTTON
+   ========================================================= */
+
+.account-card > form > .mt-4 {
+    margin-top: 22px !important;
+
+    padding-top: 18px;
+
+    border-top: 1px solid var(--ui-border-soft);
+}
+
+.account-card .btn-primary {
+    min-height: 40px;
+
+    padding: 8px 16px;
+
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    background: var(--ui-accent);
+    border-color: var(--ui-accent);
+}
+
+.account-card .btn-primary:hover {
+    background: var(--ui-accent);
+    border-color: var(--ui-accent);
+}
+
+
+/* =========================================================
+   EXPORT GRID
+   ========================================================= */
+
+.account-card .row.g-3 {
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+}
+
+
+/* =========================================================
+   EXPORT CARDS
+   ========================================================= */
+
+.export-card {
+    width: 100%;
+    height: 100%;
+
+    min-height: 205px;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 20px;
+
+    background: var(--ui-surface);
+
+    border: 1px solid var(--ui-border-soft);
+
+    border-radius: 12px;
+
+    box-sizing: border-box;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.export-card:hover {
+    border-color: var(--ui-tint-border);
+
+    box-shadow:
+        0 4px 12px color-mix(in srgb, var(--ui-accent) 7%, transparent);
+}
+
+
+/* =========================================================
+   EXPORT ICON
+   ========================================================= */
+
+.export-icon {
+    width: 44px;
+    height: 44px;
+
+    min-width: 44px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 14px;
+
+    background: var(--ui-tint);
+
+    border: 1px solid var(--ui-tint-border);
+
+    border-radius: 10px;
+
+    color: var(--ui-accent);
+
+    font-size: 19px;
+}
+
+
+/* =========================================================
+   EXPORT TEXT
+   ========================================================= */
+
+.export-card h6 {
+    margin: 0 0 7px 0;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    color: var(--ui-text);
+}
+
+.export-card p {
+    margin: 0;
+
+    font-size: 13px;
+    line-height: 1.5;
+
+    color: var(--ui-muted);
+
+    flex-grow: 1;
+}
+
+
+/* =========================================================
+   EXPORT BUTTON
+   ========================================================= */
+
+.export-card .btn {
+    width: 100%;
+
+    height: 38px;
+
+    margin-top: 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   BACKUP
+   ========================================================= */
+
+.backup-card {
+    width: 100%;
+
+    min-height: 86px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding: 18px 20px;
+
+    box-sizing: border-box;
+
+    background: var(--ui-surface);
+
+    border: 1px solid var(--ui-border-soft);
+
+    border-radius: 12px;
+}
+
+.backup-card h6 {
+    margin: 0 0 5px 0;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    color: var(--ui-text);
+}
+
+.backup-card p {
+    margin: 0;
+
+    font-size: 13px;
+
+    color: var(--ui-muted);
+}
+
+.backup-card .btn {
+    flex-shrink: 0;
+
+    min-width: 170px;
+    height: 40px;
+
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   MODALS
+   ========================================================= */
+
+.modal-content {
+    border: none;
+    border-radius: 14px;
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+.modal-header {
+    min-height: 62px;
+
+    padding: 16px 22px;
+
+    border-bottom: 1px solid var(--ui-border-soft);
+}
+
+.modal-title {
+    font-size: 17px;
+    font-weight: 700;
+
+    color: var(--ui-text);
+}
+
+.modal-body {
+    padding: 22px;
+}
+
+.modal-footer {
+    padding: 14px 22px;
+
+    border-top: 1px solid var(--ui-border-soft);
+}
+
+.modal .form-label {
+    font-size: 13px;
+    font-weight: 600;
+
+    color: var(--ui-text);
+}
+
+.modal .form-control {
+    height: 42px;
+
+    border-radius: 8px;
+
+    font-size: 14px;
+}
+
+.modal .btn {
+    min-height: 38px;
+
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   BACKUP WARNING
+   ========================================================= */
+
+.modal .alert-warning {
+    margin-bottom: 20px;
+
+    padding: 12px 14px;
+
+    border-radius: 9px;
+
+    font-size: 13px;
+
+    background: #fff8e6;
+    border-color: #ffe69c;
+    color: #664d03;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 991px) {
+
+    .account-page {
+        max-width: 100%;
+    }
+
+    .export-card {
+        min-height: 200px;
+    }
+
+}
+
+
+@media (max-width: 767px) {
+
+    .account-card {
+        padding: 20px;
+    }
+
+    .export-card {
+        min-height: auto;
+    }
+
+    .backup-card {
+        flex-direction: column;
+
+        align-items: stretch;
+    }
+
+    .backup-card .btn {
+        width: 100%;
+        min-width: 0;
+    }
+
+}
+
+
+@media (max-width: 575px) {
+
+    .account-page {
+        padding: 0;
+    }
+
+    .account-card {
+        padding: 17px;
+        border-radius: 12px;
+    }
+
+    .account-header h2 {
+        font-size: 23px;
+    }
+
+    .account-card-header {
+        min-height: 56px;
+        gap: 11px;
+    }
+
+    .account-icon {
+        width: 42px;
+        height: 42px;
+        min-width: 42px;
+
+        font-size: 18px;
+    }
+
+}

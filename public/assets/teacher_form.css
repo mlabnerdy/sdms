@@ -1,0 +1,349 @@
+/* =========================================================
+   TEACHER FORM
+   Blue + White Theme
+========================================================= */
+
+.teacher-form-page {
+    width: 100%;
+}
+
+
+/* =========================================================
+   PAGE HEADER
+========================================================= */
+
+.teacher-form-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.teacher-form-label {
+    color: var(--ui-accent);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    margin-bottom: 5px;
+}
+
+.teacher-title {
+    margin: 0;
+    color: var(--ui-text);
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.teacher-subtitle {
+    margin: 4px 0 0;
+    color: var(--ui-muted);
+    font-size: 14px;
+}
+
+.teacher-form-header .btn {
+    border-radius: 8px;
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   ALERT
+========================================================= */
+
+.teacher-form-alert {
+    border-radius: 10px;
+    margin-bottom: 24px;
+}
+
+
+/* =========================================================
+   FORM CARDS
+========================================================= */
+
+.teacher-form-card {
+    background: var(--ui-surface);
+    border: 1px solid var(--ui-border);
+    border-radius: 16px;
+    box-shadow: 0 4px 18px rgba(15, 42, 74, 0.05);
+    overflow: hidden;
+}
+
+.teacher-form-card-header {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--ui-border-soft);
+}
+
+.teacher-section-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+    background: var(--ui-tint);
+    color: var(--ui-accent);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 19px;
+    flex-shrink: 0;
+}
+
+.teacher-form-card-header h5 {
+    margin: 0;
+    color: var(--ui-text);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.teacher-form-card-header p {
+    margin: 4px 0 0;
+    color: var(--ui-muted);
+    font-size: 13px;
+}
+
+.teacher-form-card-body {
+    padding: 24px;
+}
+
+
+/* =========================================================
+   FORM ELEMENTS
+========================================================= */
+
+.teacher-form-card .form-label {
+    color: var(--ui-text);
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+.teacher-form-card .form-control,
+.teacher-form-card .form-select {
+    min-height: 44px;
+    border-color: var(--ui-border);
+    border-radius: 8px;
+    color: var(--ui-text);
+    font-size: 14px;
+}
+
+.teacher-form-card textarea.form-control {
+    min-height: auto;
+    line-height: 1.6;
+    resize: vertical;
+}
+
+.teacher-form-card .form-control:focus,
+.teacher-form-card .form-select:focus {
+    border-color: var(--ui-tint-border);
+    box-shadow: 0 0 0 .2rem color-mix(in srgb, var(--ui-accent) 8%, transparent);
+}
+
+.teacher-form-card .form-text {
+    color: var(--ui-muted);
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+
+/* =========================================================
+   PROFILE PHOTO
+========================================================= */
+
+.teacher-photo-card {
+    height: auto;
+}
+
+.teacher-photo-body {
+    padding: 24px;
+}
+
+.teacher-profile-preview,
+.teacher-photo-placeholder {
+    width: 190px;
+    height: 190px;
+
+    display: block;
+    margin: 5px auto 22px;
+
+    border-radius: 16px;
+}
+
+.teacher-profile-preview {
+    object-fit: cover;
+    border: 5px solid var(--ui-tint);
+    box-shadow: 0 5px 18px color-mix(in srgb, var(--ui-accent) 10%, transparent);
+}
+
+.teacher-photo-placeholder {
+    background: var(--ui-border-soft);
+    color: var(--ui-muted);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+}
+
+.teacher-photo-placeholder i {
+    font-size: 58px;
+}
+
+.teacher-photo-placeholder span {
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   SAVE BUTTON
+========================================================= */
+
+.teacher-save-btn {
+    min-height: 44px;
+    margin-top: 20px;
+
+    border-radius: 8px;
+    font-weight: 500;
+}
+
+.teacher-save-btn:hover {
+    background: var(--ui-accent);
+    border-color: var(--ui-accent);
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 991.98px) {
+
+    .teacher-form-header {
+        align-items: flex-start;
+    }
+
+    .teacher-photo-card {
+        height: auto;
+    }
+
+    .teacher-photo-body {
+        display: grid;
+        grid-template-columns: 190px 1fr;
+        column-gap: 24px;
+        align-items: center;
+    }
+
+    .teacher-profile-preview,
+    .teacher-photo-placeholder {
+        grid-row: span 3;
+        margin: 0;
+    }
+
+    .teacher-photo-body .form-control {
+        width: 100%;
+    }
+
+    .teacher-photo-body .form-text {
+        margin-top: 0;
+    }
+
+    .teacher-photo-body .teacher-save-btn {
+        margin-top: 10px;
+    }
+}
+
+
+@media (max-width: 767.98px) {
+
+    .teacher-form-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .teacher-form-header .btn {
+        width: 100%;
+    }
+
+    .teacher-title {
+        font-size: 21px;
+    }
+
+    .teacher-form-card {
+        border-radius: 13px;
+    }
+
+    .teacher-form-card-header {
+        padding: 17px 18px;
+    }
+
+    .teacher-form-card-body,
+    .teacher-photo-body {
+        padding: 18px;
+    }
+
+    .teacher-photo-body {
+        display: block;
+    }
+
+    .teacher-profile-preview,
+    .teacher-photo-placeholder {
+        margin: 5px auto 20px;
+    }
+
+    .teacher-save-btn {
+        width: 100%;
+    }
+}
+
+
+@media (max-width: 575.98px) {
+
+    .teacher-form-header {
+        margin-bottom: 20px;
+    }
+
+    .teacher-title {
+        font-size: 19px;
+    }
+
+    .teacher-subtitle {
+        font-size: 12px;
+    }
+
+    .teacher-section-icon {
+        width: 38px;
+        height: 38px;
+        font-size: 17px;
+    }
+
+    .teacher-form-card-header h5 {
+        font-size: 15px;
+    }
+
+    .teacher-form-card-header p {
+        font-size: 12px;
+    }
+
+    .teacher-form-card-body {
+        padding: 16px;
+    }
+
+    .teacher-photo-body {
+        padding: 16px;
+    }
+
+    .teacher-profile-preview,
+    .teacher-photo-placeholder {
+        width: 160px;
+        height: 160px;
+    }
+
+    .teacher-photo-placeholder i {
+        font-size: 48px;
+    }
+}

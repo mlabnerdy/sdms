@@ -1,0 +1,10 @@
+# Project-root .htaccess: lets you keep the old URL (http://localhost/School-Data-Management/)
+# while only the /public folder is actually served. Everything else
+# (app, config, storage, database, views) is unreachable from the browser.
+Options -Indexes
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^$ public/ [L]
+    RewriteCond %{REQUEST_URI} !/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>

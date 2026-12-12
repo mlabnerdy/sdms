@@ -1,0 +1,1190 @@
+
+/* =========================================================
+   STA. ELENA INTEGRATED SCHOOL - LOGIN PAGE
+   Modern school portal / responsive UI
+   LEFT SIDE REMAINS UNCHANGED
+   RIGHT SIDE ENHANCED
+   ========================================================= */
+
+:root {
+    --primary: #0d47a1;
+    --primary-light: #1976d2;
+    --primary-soft: #eaf3ff;
+    --navy: #082b63;
+    --text: #172033;
+    --muted: #6b7688;
+    --border: #e5eaf1;
+    --white: #ffffff;
+    --surface: #f7f9fc;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+.login-page {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: var(--surface);
+    color: var(--text);
+    font-family: "Inter", "Segoe UI", Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+.login-wrapper {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+}
+
+/* =========================================================
+   SCHOOL INFORMATION
+   ========================================================= */
+
+.school-section {
+    position: relative;
+    width: 58%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background:
+        radial-gradient(circle at 12% 8%, rgba(255,255,255,.13) 0 100px, transparent 101px),
+        radial-gradient(circle at 92% 90%, rgba(255,255,255,.08) 0 190px, transparent 191px),
+        linear-gradient(145deg, #082b63 0%, #0d47a1 48%, #1976d2 100%);
+    color: var(--white);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255,255,255,.28) transparent;
+}
+
+.school-section::-webkit-scrollbar {
+    width: 7px;
+}
+
+.school-section::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,.28);
+    border-radius: 20px;
+}
+
+.school-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(120deg, rgba(0,0,0,.10), transparent 45%),
+        repeating-linear-gradient(
+            135deg,
+            rgba(255,255,255,.018) 0,
+            rgba(255,255,255,.018) 1px,
+            transparent 1px,
+            transparent 18px
+        );
+    pointer-events: none;
+}
+
+.school-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 58px 58px 42px;
+}
+
+.school-brand {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    margin-bottom: 42px;
+}
+
+.school-logo {
+    width: 96px;
+    height: 96px;
+    flex: 0 0 96px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255,255,255,.97);
+    border: 5px solid rgba(255,255,255,.16);
+    border-radius: 50%;
+    box-shadow: 0 16px 38px rgba(0,0,0,.20);
+}
+
+.school-logo img {
+    width: 78px;
+    height: 78px;
+    object-fit: contain;
+    display: block;
+}
+
+.school-kicker,
+.section-label,
+.login-kicker {
+    display: block;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.7px;
+    text-transform: uppercase;
+}
+
+.school-kicker {
+    margin-bottom: 7px;
+    color: rgba(255,255,255,.68);
+}
+
+.school-name {
+    margin: 0;
+    font-size: clamp(30px, 3.1vw, 44px);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -1.1px;
+}
+
+.school-location {
+    margin: 10px 0 0;
+    color: rgba(255,255,255,.78);
+    font-size: 13px;
+}
+
+.school-location i {
+    margin-right: 5px;
+}
+
+.school-intro {
+    max-width: 700px;
+    margin-bottom: 27px;
+}
+
+.school-intro .section-label,
+.card-heading .section-label,
+.mv-card .section-label {
+    color: #9ec9ff;
+}
+
+.school-intro h2 {
+    margin: 8px 0 12px;
+    font-size: clamp(25px, 2.3vw, 34px);
+    line-height: 1.12;
+    letter-spacing: -.5px;
+}
+
+.school-intro p {
+    max-width: 680px;
+    margin: 0;
+    color: rgba(255,255,255,.80);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* =========================================================
+   HISTORY CARD
+   ========================================================= */
+
+.history-card,
+.values-section,
+.mv-card {
+    background: rgba(255,255,255,.085);
+    border: 1px solid rgba(255,255,255,.14);
+    border-radius: 18px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.history-card {
+    padding: 22px 23px 8px;
+}
+
+.card-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.compact-heading {
+    margin-bottom: 17px;
+}
+
+.heading-icon,
+.mv-icon {
+    width: 43px;
+    height: 43px;
+    flex: 0 0 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: rgba(255,255,255,.13);
+    color: #fff;
+    font-size: 18px;
+}
+
+.card-heading h3 {
+    margin: 3px 0 0;
+    font-size: 18px;
+    font-weight: 750;
+}
+
+.history-timeline {
+    position: relative;
+    padding-left: 75px;
+}
+
+.history-timeline::before {
+    content: "";
+    position: absolute;
+    left: 43px;
+    top: 5px;
+    bottom: 20px;
+    width: 1px;
+    background: rgba(255,255,255,.22);
+}
+
+.timeline-item {
+    position: relative;
+    padding: 0 0 17px;
+}
+
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -36px;
+    top: 3px;
+    width: 9px;
+    height: 9px;
+    border: 2px solid rgba(255,255,255,.85);
+    background: #1976d2;
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px rgba(255,255,255,.06);
+}
+
+.timeline-year {
+    position: absolute;
+    left: -75px;
+    top: -1px;
+    width: 52px;
+    color: #b8d8ff;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.timeline-item p {
+    margin: 0;
+    color: rgba(255,255,255,.77);
+    font-size: 12.5px;
+    line-height: 1.58;
+}
+
+/* =========================================================
+   CORE VALUES
+   ========================================================= */
+
+.values-section {
+    margin-top: 18px;
+    padding: 21px 23px;
+}
+
+.values-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 9px;
+}
+
+.value-item {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 10px;
+    background: rgba(255,255,255,.075);
+    border: 1px solid rgba(255,255,255,.09);
+    border-radius: 11px;
+    color: rgba(255,255,255,.90);
+    font-size: 11.5px;
+    font-weight: 650;
+}
+
+.value-item i {
+    color: #c8e2ff;
+    font-size: 14px;
+}
+
+/* =========================================================
+   MISSION / VISION
+   ========================================================= */
+
+.mission-vision-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 18px;
+}
+
+.mv-card {
+    padding: 21px;
+}
+
+.mv-card .mv-icon {
+    margin-bottom: 14px;
+}
+
+.mv-card .section-label {
+    margin-bottom: 10px;
+}
+
+.mv-card p {
+    margin: 0 0 10px;
+    color: rgba(255,255,255,.76);
+    font-size: 12px;
+    line-height: 1.62;
+}
+
+.mv-card p:last-child {
+    margin-bottom: 0;
+}
+
+.school-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px 25px;
+    margin-top: 22px;
+    padding: 0 3px;
+    color: rgba(255,255,255,.58);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.school-footer span {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 6px;
+}
+
+.school-footer i {
+    margin-top: 2px;
+}
+
+
+/* =========================================================
+   LOGIN SECTION - ENHANCED
+   ========================================================= */
+
+.login-section {
+    position: relative;
+    width: 42%;
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 55px 45px;
+
+    background:
+        radial-gradient(
+            circle at 15% 15%,
+            rgba(25,118,210,.08),
+            transparent 190px
+        ),
+        radial-gradient(
+            circle at 90% 90%,
+            rgba(13,71,161,.06),
+            transparent 230px
+        ),
+        #f8faff;
+
+    overflow: hidden;
+}
+
+/* Decorative background circles */
+
+.login-section::before {
+    content: "";
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    border: 1px solid rgba(25,118,210,.08);
+    border-radius: 50%;
+    top: -115px;
+    right: -90px;
+    pointer-events: none;
+}
+
+.login-section::after {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    border: 1px solid rgba(13,71,161,.07);
+    border-radius: 50%;
+    bottom: -80px;
+    left: -75px;
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   LOGIN CARD
+   ========================================================= */
+
+.login-card {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    max-width: 445px;
+
+    padding: 38px 38px 30px;
+
+    background: rgba(255,255,255,.96);
+
+    border: 1px solid rgba(13,71,161,.09);
+
+    border-radius: 24px;
+
+    box-shadow:
+        0 25px 70px rgba(13,71,161,.10),
+        0 4px 15px rgba(15,35,65,.04);
+}
+
+
+/* =========================================================
+   TOP ACCENT LINE
+   ========================================================= */
+
+.login-card::before {
+    content: "";
+    position: absolute;
+
+    top: 0;
+    left: 14%;
+    right: 14%;
+
+    height: 4px;
+
+    background: linear-gradient(
+        90deg,
+        #c3d0e4,
+        #1976d2
+    );
+
+    border-radius: 0 0 10px 10px;
+}
+
+
+
+/* =========================================================
+   LOGO
+   ========================================================= */
+
+.login-logo {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 19px;
+}
+
+.login-logo-ring {
+    width: 105px;
+    height: 105px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            #ffffff 55%,
+            #f3f7fc 56%,
+            #ffffff 100%
+        );
+
+    border: 1px solid #dfe7f1;
+
+    box-shadow:
+        0 12px 28px rgba(17,44,82,.10),
+        0 0 0 7px #f5f8fd;
+}
+
+.login-logo img {
+    width: 125%;
+    height: 125%;
+    align-content: center;
+    object-fit: contain;
+    margin-top: 21px
+}
+
+
+/* =========================================================
+   LOGIN HEADER
+   ========================================================= */
+
+.login-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.login-kicker {
+    margin-bottom: 8px;
+
+    color: var(--primary-light);
+
+    font-size: 9.5px;
+    letter-spacing: 1.5px;
+}
+
+.login-title {
+    margin: 0;
+
+    color: var(--navy);
+
+    font-size: clamp(27px, 2.4vw, 32px);
+
+    font-weight: 800;
+    line-height: 1.15;
+
+    letter-spacing: -.6px;
+}
+
+.login-subtitle {
+    max-width: 340px;
+
+    margin: 9px auto 0;
+
+    color: var(--muted);
+
+    font-size: 12.5px;
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   ALERTS
+   ========================================================= */
+
+.login-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    border-radius: 11px;
+    border-width: 1px;
+
+    padding: 11px 12px;
+
+    margin-bottom: 18px;
+
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.login-alert i {
+    margin-top: 1px;
+    flex: 0 0 auto;
+}
+
+
+/* =========================================================
+   FORM
+   ========================================================= */
+
+.login-form {
+    width: 100%;
+}
+
+.form-field {
+    margin-bottom: 18px;
+}
+
+.password-field {
+    margin-bottom: 20px;
+}
+
+.form-label {
+    margin-bottom: 7px;
+
+    color: #283548;
+
+    font-size: 12px;
+    font-weight: 750;
+}
+
+
+/* =========================================================
+   INPUTS
+   ========================================================= */
+
+.login-input {
+    min-height: 52px;
+}
+
+.login-input .input-group-text {
+    width: 48px;
+    min-width: 48px;
+
+    justify-content: center;
+
+    border-color: #dfe6ef;
+    border-right: 0;
+
+    background: #f8faff;
+
+    color: #7a8798;
+
+    border-radius: 10px 0 0 10px;
+}
+
+.login-input .form-control {
+    height: 52px;
+
+    min-width: 0;
+
+    border-color: #dfe6ef;
+
+    box-shadow: none;
+
+    color: var(--text);
+
+    font-size: 13px;
+
+    border-radius: 0 10px 10px 0;
+
+    transition:
+        border-color .2s ease,
+        background .2s ease,
+        box-shadow .2s ease;
+}
+
+.login-input .form-control::placeholder {
+    color: #aab3c0;
+}
+
+.login-input .form-control:focus {
+    border-color: var(--primary-light);
+
+    background: #fff;
+
+    box-shadow:
+        0 0 0 4px rgba(25,118,210,.09);
+}
+
+.login-input:focus-within .input-group-text {
+    border-color: var(--primary-light);
+
+    color: var(--primary-light);
+
+    background: #f3f8ff;
+}
+
+
+/* =========================================================
+   PASSWORD BUTTON
+   ========================================================= */
+
+.password-toggle {
+    width: 50px;
+    min-width: 50px;
+
+    height: 52px;
+
+    border: 1px solid #dfe6ef;
+    border-left: 0;
+
+    background: #fff;
+
+    color: #7a8798;
+
+    border-radius: 0 10px 10px 0;
+
+    transition:
+        background .2s ease,
+        color .2s ease;
+}
+
+.password-toggle:hover {
+    background: #f5f9ff;
+
+    color: var(--primary-light);
+}
+
+.password-toggle:focus {
+    box-shadow: none;
+}
+
+
+/* =========================================================
+   LOGIN BUTTON
+   ========================================================= */
+
+.login-btn {
+    min-height: 54px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+    border: 0;
+
+    border-radius: 11px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #0d47a1,
+            #1976d2
+        );
+
+    color: #fff;
+
+    font-size: 13.5px;
+    font-weight: 750;
+
+    letter-spacing: .1px;
+
+    box-shadow:
+        0 9px 22px rgba(13,71,161,.20);
+
+    transition:
+        transform .2s ease,
+        box-shadow .2s ease,
+        filter .2s ease;
+}
+
+.login-btn i {
+    font-size: 17px;
+
+    transition:
+        transform .2s ease;
+}
+
+.login-btn:hover {
+    color: #fff;
+
+    filter: brightness(1.04);
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 13px 27px rgba(13,71,161,.25);
+}
+
+.login-btn:hover i {
+    transform: translateX(3px);
+}
+
+.login-btn:active {
+    transform: translateY(0);
+}
+
+.login-btn:focus-visible {
+    outline: 3px solid rgba(25,118,210,.20);
+    outline-offset: 3px;
+}
+
+
+/* =========================================================
+   ACCESS NOTICE
+   ========================================================= */
+
+.login-help {
+    display: flex;
+    align-items: center;
+
+    gap: 11px;
+
+    margin-top: 21px;
+
+    padding: 13px 14px;
+
+    border: 1px solid #e2eaf4;
+
+    border-radius: 12px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #f8faff,
+            #f4f8fd
+        );
+}
+
+.help-icon {
+    width: 35px;
+    height: 35px;
+
+    flex: 0 0 35px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 9px;
+
+    background: var(--primary-soft);
+
+    color: var(--primary-light);
+}
+
+.login-help strong,
+.login-help span {
+    display: block;
+}
+
+.login-help strong {
+    margin-bottom: 2px;
+
+    color: #344054;
+
+    font-size: 11.5px;
+}
+
+.login-help span {
+    color: #8792a3;
+
+    font-size: 10.5px;
+
+    line-height: 1.45;
+}
+
+
+/* =========================================================
+   LOGIN FOOTER
+   ========================================================= */
+
+.login-footer {
+    display: flex;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 6px;
+
+    margin-top: 20px;
+
+    padding-top: 17px;
+
+    border-top: 1px solid #edf1f6;
+
+    color: #a4adba;
+
+    font-size: 9.5px;
+
+    text-align: center;
+}
+
+.footer-dot {
+    color: #c6ccd5;
+}
+
+
+/* =========================================================
+   LAPTOP / TABLET
+   ========================================================= */
+
+@media (max-width: 1250px) {
+
+    .school-content {
+        padding: 45px 38px 35px;
+    }
+
+    .school-brand {
+        margin-bottom: 32px;
+    }
+
+    .school-name {
+        font-size: 34px;
+    }
+
+    .values-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .login-section {
+        padding: 40px 28px;
+    }
+
+    .login-card {
+        max-width: 425px;
+        padding: 34px 31px 28px;
+    }
+}
+
+
+/* =========================================================
+   TABLET / STACKED
+   ========================================================= */
+
+@media (max-width: 1000px) {
+
+    .login-wrapper {
+        flex-direction: column;
+    }
+
+    .school-section,
+    .login-section {
+        width: 100%;
+    }
+
+    .school-section {
+        min-height: auto;
+        overflow: visible;
+    }
+
+    .school-content {
+        max-width: 820px;
+        padding: 45px 30px;
+    }
+
+    .login-section {
+        min-height: auto;
+
+        padding: 65px 30px;
+
+        overflow: hidden;
+    }
+
+    .login-card {
+        max-width: 460px;
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+    .school-content {
+        padding: 34px 20px 30px;
+    }
+
+    .school-brand {
+        align-items: flex-start;
+        gap: 15px;
+        margin-bottom: 30px;
+    }
+
+    .school-logo {
+        width: 74px;
+        height: 74px;
+        flex-basis: 74px;
+        border-width: 3px;
+    }
+
+    .school-logo img {
+        width: 61px;
+        height: 61px;
+    }
+
+    .school-kicker {
+        font-size: 8px;
+        letter-spacing: 1.2px;
+    }
+
+    .school-name {
+        font-size: 27px;
+        letter-spacing: -.6px;
+    }
+
+    .school-location {
+        font-size: 11px;
+    }
+
+    .school-intro h2 {
+        font-size: 25px;
+    }
+
+    .school-intro p {
+        font-size: 13px;
+    }
+
+    .history-card,
+    .values-section,
+    .mv-card {
+        border-radius: 15px;
+    }
+
+    .history-card {
+        padding: 18px 16px 5px;
+    }
+
+    .history-timeline {
+        padding-left: 58px;
+    }
+
+    .history-timeline::before {
+        left: 31px;
+    }
+
+    .timeline-item::before {
+        left: -27px;
+    }
+
+    .timeline-year {
+        left: -58px;
+        width: 42px;
+        font-size: 10px;
+    }
+
+    .timeline-item p {
+        font-size: 11.5px;
+    }
+
+    .values-section {
+        padding: 18px 16px;
+    }
+
+    .values-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .value-item {
+        font-size: 11px;
+    }
+
+    .mission-vision-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .mv-card {
+        padding: 18px;
+    }
+
+    .school-footer {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+
+    /* LOGIN */
+
+    .login-section {
+        padding: 48px 20px 42px;
+    }
+
+    .login-card {
+        max-width: 100%;
+
+        padding: 31px 22px 25px;
+
+        border-radius: 20px;
+    }
+
+    .login-logo {
+        margin-bottom: 17px;
+    }
+
+    .login-logo-ring {
+        width: 96px;
+        height: 96px;
+    }
+
+    .login-logo img {
+        width: 75px;
+        height: 75px;
+    }
+
+    .login-title {
+        font-size: 27px;
+    }
+
+    .login-subtitle {
+        font-size: 12px;
+    }
+
+    .login-security-badge {
+        margin-bottom: 17px;
+    }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 390px) {
+
+    .school-content {
+        padding: 28px 16px;
+    }
+
+    .school-brand {
+        gap: 12px;
+    }
+
+    .school-logo {
+        width: 63px;
+        height: 63px;
+        flex-basis: 63px;
+    }
+
+    .school-logo img {
+        width: 52px;
+        height: 52px;
+    }
+
+    .school-name {
+        font-size: 23px;
+    }
+
+    .school-location {
+        font-size: 10px;
+    }
+
+    .school-intro h2 {
+        font-size: 22px;
+    }
+
+    .values-grid {
+        gap: 7px;
+    }
+
+    .value-item {
+        padding: 9px 8px;
+        font-size: 10px;
+    }
+
+    .login-section {
+        padding: 38px 15px;
+    }
+
+    .login-card {
+        padding: 28px 18px 23px;
+    }
+
+    .login-title {
+        font-size: 25px;
+    }
+
+    .login-subtitle {
+        font-size: 12px;
+    }
+
+    .login-input .form-control {
+        font-size: 12.5px;
+    }
+}
+
+
+/* =========================================================
+   ACCESSIBILITY
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .login-btn,
+    .login-btn i,
+    .login-input .form-control,
+    .password-toggle {
+        transition: none;
+    }
+}

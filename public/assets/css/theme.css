@@ -1,0 +1,537 @@
+/* ==========================================================================
+   SDMS DESIGN SYSTEM  (assets/css/theme.css)
+
+   One source of truth for how the whole system looks. Loaded on every page
+   by views/layouts/header.php, BEFORE the page-specific stylesheets.
+
+   Contents
+     1. Design tokens (all colours come from the 2 Theme Settings colours)
+     2. Base: page background, typography, container, footer
+     3. Buttons (ONE style set used by every page)
+     4. Forms
+     5. Cards, tables, badges, alerts
+     6. Page layout helpers (.ui-*)
+     7. Board-specific parts (bulletin hero, calendar)
+
+   The administrator picks only "background" and "button" colours; header.php
+   passes them in as --theme-* variables and everything below derives from them.
+   ========================================================================== */
+
+
+/* ---------- 1. Design tokens ------------------------------------------------ */
+:root,
+.ui-scope {
+  /* from Theme Settings (set by header.php; fallbacks = default theme) */
+  --ui-accent:       var(--theme-button, #0d6efd);
+  --ui-on-accent:    var(--theme-on-primary, #ffffff);
+  --ui-bg:           var(--theme-background, #f5f8fc);
+  --ui-surface:      var(--theme-card, #ffffff);
+  --ui-text:         var(--theme-font, #172b4d);
+  --ui-border:       var(--theme-border, #e5eaf0);
+
+  /* derived */
+  --ui-accent-hover: color-mix(in srgb, var(--ui-accent) 86%, #000000);
+  --ui-tint:         color-mix(in srgb, var(--ui-accent) 12%, var(--ui-surface));
+  --ui-tint-soft:    color-mix(in srgb, var(--ui-accent) 6%, var(--ui-surface));
+  --ui-tint-border:  color-mix(in srgb, var(--ui-accent) 30%, var(--ui-surface));
+  --ui-muted:        color-mix(in srgb, var(--ui-text) 62%, var(--ui-surface));
+  --ui-border-soft:  color-mix(in srgb, var(--ui-border) 55%, var(--ui-surface));
+  --ui-surface-alt:  color-mix(in srgb, var(--ui-text) 3%, var(--ui-surface));
+
+  /* status colours (fixed on purpose: red must always mean danger) */
+  --ui-danger:  #dc3545;
+  --ui-success: #198754;
+  --ui-warning: #b7791f;
+
+  /* shape + depth */
+  --ui-radius-sm: 10px;
+  --ui-radius:    12px;
+  --ui-radius-lg: 16px;
+  --ui-control-h: 42px;
+  --ui-shadow:    0 1px 2px rgba(16, 24, 40, .04), 0 4px 16px rgba(16, 24, 40, .05);
+
+  /* make Bootstrap follow the same palette */
+  --bs-body-color:       var(--ui-text);
+  --bs-body-bg:          var(--ui-bg);
+  --bs-border-color:     var(--ui-border);
+  --bs-secondary-color:  var(--ui-muted);
+  --bs-link-color:       var(--ui-accent);
+  --bs-link-hover-color: var(--ui-accent-hover);
+}
+
+
+/* ---------- 2. Base --------------------------------------------------------- */
+html body.bg-light,
+html body {
+  background-color: var(--ui-bg) !important;
+  color: var(--ui-text);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+body h1, body h2, body h3, body h4, body h5, body h6 { color: var(--ui-text); letter-spacing: -.01em; }
+body .text-muted, body .text-secondary, body .form-text, body small.text-muted { color: var(--ui-muted) !important; }
+body a { color: var(--ui-accent); }
+body a:hover { color: var(--ui-accent-hover); }
+body hr { border-color: var(--ui-border); opacity: 1; }
+
+/* Same width and breathing room on every page */
+html body > main.container-fluid {
+  max-width: 1240px;
+  margin-inline: auto;
+  padding: 28px 24px 56px;
+}
+
+/* One page-title size everywhere (the bulletin hero keeps its own larger headline) */
+html body > main h1 { font-size: 28px; font-weight: 700; line-height: 1.2; }
+html body > main .featured-card h1 { font-size: 34px; }
+
+/* Every page's own wrapper fills the same frame (no per-page widths/paddings) */
+html body .sdms-dashboard, html body .account-page, html body .page-container,
+html body .student-form-page, html body .transparency-page, html body .transparency-form-page,
+html body .transparency-view-page, html body .information-page, html body .information-form-page,
+html body .information-view-page, html body .calendar-shell, html body .bulletin-shell,
+html body .admin-shell {
+  width: 100% !important;
+  max-width: none !important;
+  margin-inline: 0 !important;
+  padding-inline: 0 !important;
+  padding-top: 0 !important;
+}
+
+/* Footer (markup is fixed in views/layouts/footer.php) */
+html body footer, html body footer.bg-white {
+  background: var(--ui-surface) !important;
+  border-top: 1px solid var(--ui-border) !important;
+  color: var(--ui-muted);
+}
+html body footer .text-muted { color: var(--ui-muted) !important; }
+
+
+/* ---------- 3. Buttons -------------------------------------------------------
+   Every button in the system is one of five kinds:
+     primary   solid, button colour        (Save, Add, Search)
+     secondary white with border           (Cancel, Back, Clear, Reset)
+     soft      tinted, accent text         (View)
+     danger    soft red, solid on hover    (Delete)
+     small     same kinds, 34px high       (table row actions)
+   Page-specific class names are mapped to those kinds here, so nobody has
+   to restyle buttons page by page.
+   ----------------------------------------------------------------------------- */
+
+/* shape shared by all kinds */
+html body .btn:not(.rounded-pill):not(.btn-close),
+html body .students-add-btn, html body .teachers-add-btn, html body .staff-add-btn,
+html body .student-save-btn, html body .teacher-save-btn, html body .staff-save-btn, html body .transparency-save-btn,
+html body .students-search-btn, html body .teachers-search-btn, html body .staff-search-btn, html body .transparency-search-btn,
+html body .students-clear-btn, html body .teachers-clear-btn, html body .staff-clear-btn, html body .transparency-reset-btn,
+html body .student-cancel-btn, html body .student-back-btn,
+html body .student-upload-btn, html body .teacher-upload-btn, html body .staff-upload-btn, html body .document-upload-btn,
+html body .calendar-btn, html body .button, html body .small-button, html body .delete-event {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--ui-control-h);
+  padding: 0 18px;
+  border-radius: var(--ui-radius) !important;
+  border-width: 1px !important;
+  border-style: solid !important;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none !important;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: none !important;
+  transform: none !important;
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+}
+
+/* PRIMARY */
+html body .btn-primary,
+html body .students-add-btn, html body .teachers-add-btn, html body .staff-add-btn,
+html body .student-save-btn, html body .teacher-save-btn, html body .staff-save-btn, html body .transparency-save-btn,
+html body .students-search-btn, html body .teachers-search-btn, html body .staff-search-btn, html body .transparency-search-btn,
+html body .student-upload-btn, html body .teacher-upload-btn, html body .staff-upload-btn, html body .document-upload-btn,
+html body .calendar-btn-primary, html body .button-primary, html body .btn-success.ui-primary {
+  background: var(--ui-accent) !important;
+  border-color: var(--ui-accent) !important;
+  color: var(--ui-on-accent) !important;
+}
+html body .btn-primary:hover, html body .btn-primary:focus,
+html body .students-add-btn:hover, html body .teachers-add-btn:hover, html body .staff-add-btn:hover,
+html body .student-save-btn:hover, html body .teacher-save-btn:hover, html body .staff-save-btn:hover, html body .transparency-save-btn:hover,
+html body .students-search-btn:hover, html body .teachers-search-btn:hover, html body .staff-search-btn:hover, html body .transparency-search-btn:hover,
+html body .student-upload-btn:hover, html body .teacher-upload-btn:hover, html body .staff-upload-btn:hover, html body .document-upload-btn:hover,
+html body .calendar-btn-primary:hover, html body .button-primary:hover {
+  background: var(--ui-accent-hover) !important;
+  border-color: var(--ui-accent-hover) !important;
+  color: var(--ui-on-accent) !important;
+}
+
+/* SECONDARY */
+html body .btn-outline-secondary, html body .btn-light, html body .btn-secondary,
+html body .students-clear-btn, html body .teachers-clear-btn, html body .staff-clear-btn, html body .transparency-reset-btn,
+html body .student-cancel-btn, html body .student-back-btn,
+html body .calendar-btn-light, html body .button-outline, html body .small-button:not(.danger) {
+  background: var(--ui-surface) !important;
+  border-color: var(--ui-border) !important;
+  color: var(--ui-text) !important;
+}
+html body .btn-outline-secondary:hover, html body .btn-light:hover, html body .btn-secondary:hover,
+html body .students-clear-btn:hover, html body .teachers-clear-btn:hover, html body .staff-clear-btn:hover, html body .transparency-reset-btn:hover,
+html body .student-cancel-btn:hover, html body .student-back-btn:hover,
+html body .calendar-btn-light:hover, html body .button-outline:hover, html body .small-button:not(.danger):hover {
+  background: var(--ui-tint) !important;
+  border-color: var(--ui-tint-border) !important;
+  color: var(--ui-accent) !important;
+}
+
+/* SOFT (view / info) */
+html body .btn-outline-primary, html body .btn-info, html body .btn-outline-info {
+  background: var(--ui-tint) !important;
+  border-color: var(--ui-tint-border) !important;
+  color: var(--ui-accent) !important;
+}
+html body .btn-outline-primary:hover, html body .btn-info:hover, html body .btn-outline-info:hover {
+  background: var(--ui-accent) !important;
+  border-color: var(--ui-accent) !important;
+  color: var(--ui-on-accent) !important;
+}
+
+/* DANGER */
+html body .btn-danger, html body .btn-outline-danger:not(.rounded-pill), html body .small-button.danger, html body .delete-event {
+  background: color-mix(in srgb, var(--ui-danger) 10%, var(--ui-surface)) !important;
+  border-color: color-mix(in srgb, var(--ui-danger) 35%, var(--ui-surface)) !important;
+  color: #c0293a !important;
+}
+html body .btn-danger:hover, html body .btn-outline-danger:not(.rounded-pill):hover, html body .small-button.danger:hover, html body .delete-event:hover {
+  background: var(--ui-danger) !important;
+  border-color: var(--ui-danger) !important;
+  color: #ffffff !important;
+}
+
+/* SUCCESS / WARNING (rare) */
+html body .btn-success, html body .btn-outline-success {
+  background: color-mix(in srgb, var(--ui-success) 12%, var(--ui-surface)) !important;
+  border-color: color-mix(in srgb, var(--ui-success) 35%, var(--ui-surface)) !important;
+  color: #146c43 !important;
+}
+html body .btn-success:hover, html body .btn-outline-success:hover { background: var(--ui-success) !important; border-color: var(--ui-success) !important; color: #fff !important; }
+html body .btn-warning, html body .btn-outline-warning {
+  background: color-mix(in srgb, #f59e0b 14%, var(--ui-surface)) !important;
+  border-color: color-mix(in srgb, #f59e0b 40%, var(--ui-surface)) !important;
+  color: #8a5a00 !important;
+}
+html body .btn-warning:hover, html body .btn-outline-warning:hover { background: #f59e0b !important; border-color: #f59e0b !important; color: #1f2937 !important; }
+
+/* SMALL (table row actions) */
+html body .btn-sm:not(.rounded-pill), html body .small-button, html body .delete-event {
+  min-height: 34px;
+  padding: 0 14px;
+  font-size: 13px;
+  border-radius: var(--ui-radius-sm) !important;
+}
+
+/* full-width buttons used in side panels */
+html body .btn.w-100, html body .btn-block { width: 100%; }
+
+html body .btn:disabled, html body .btn.disabled, html body button:disabled { opacity: .55; pointer-events: none; }
+html body .btn:focus-visible, html body .button:focus-visible, html body button:focus-visible, html body a:focus-visible {
+  outline: 2px solid var(--ui-accent);
+  outline-offset: 2px;
+}
+html body .btn i, html body .btn .bi { font-size: 1em; line-height: 1; }
+
+
+/* ---------- 4. Forms ---------------------------------------------------------- */
+html body .form-label, html body label.form-label { font-size: 13.5px; font-weight: 600; color: var(--ui-text); margin-bottom: 6px; }
+
+html body .form-control, html body .form-select,
+html body input[type="text"], html body input[type="search"], html body input[type="email"],
+html body input[type="password"], html body input[type="date"], html body input[type="time"],
+html body input[type="number"], html body input[type="tel"], html body select, html body textarea {
+  background-color: var(--ui-surface);
+  color: var(--ui-text);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius-sm);
+  font-size: 14px;
+}
+html body .form-control, html body .form-select,
+html body input[type="text"], html body input[type="search"], html body input[type="email"],
+html body input[type="password"], html body input[type="date"], html body input[type="time"],
+html body input[type="number"], html body input[type="tel"], html body select { min-height: var(--ui-control-h); }
+
+html body .form-control::placeholder, html body textarea::placeholder { color: var(--ui-muted); opacity: .75; }
+
+html body .form-control:focus, html body .form-select:focus,
+html body input:focus, html body select:focus, html body textarea:focus {
+  border-color: var(--ui-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ui-accent) 20%, transparent);
+  outline: 0;
+}
+html body .form-control:disabled, html body .form-control[readonly] { background: var(--ui-surface-alt); }
+html body input[type="color"] { padding: 3px; cursor: pointer; }
+html body .form-check-input:checked { background-color: var(--ui-accent); border-color: var(--ui-accent); }
+html body .input-group-text { background: var(--ui-surface-alt); border-color: var(--ui-border); color: var(--ui-muted); }
+
+
+/* ---------- 4b. Form layout (every add / edit form) ---------------------------------
+   Goals: one look for all forms, and text boxes that line up.
+   - every field in a row has a label line of the SAME height, so the boxes start together
+   - every box is the same height (46px; text areas are taller but start at the same line)
+   - one gap between fields (20px) and one padding for card bodies
+   ------------------------------------------------------------------------------------ */
+
+/* section cards: Basic Information, Employment, Documents ... */
+html body main [class*="-form-card"]:not([class*="-form-card-header"]):not([class*="-form-card-body"]) {
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-border);
+  border-radius: 20px;
+  box-shadow: var(--ui-shadow);
+  overflow: hidden;
+}
+html body main [class*="-form-card-header"] {
+  display: flex; align-items: center; gap: 14px;
+  padding: 20px 28px;
+  background: var(--ui-tint-soft);
+  border-bottom: 1px solid var(--ui-border-soft);
+}
+html body main [class*="-form-card-header"] h5,
+html body main [class*="-form-card-header"] h6 { margin: 0; font-size: 17px; font-weight: 700; }
+html body main [class*="-form-card-header"] p { margin: 2px 0 0; font-size: 13px; color: var(--ui-muted); }
+html body main [class*="-section-icon"] {
+  width: 44px; height: 44px; flex-shrink: 0;
+  display: grid; place-items: center;
+  border-radius: 14px; background: var(--ui-tint); color: var(--ui-accent); font-size: 20px;
+}
+html body main [class*="-form-card-body"] { padding: 28px; }
+
+/* the grid: same horizontal and vertical gap everywhere */
+html body main form .row { --bs-gutter-x: 20px; --bs-gutter-y: 20px; }
+
+/* each field = label line + box (+ optional hint). Labels never wrap, so boxes always start on the same line. */
+html body main form .form-label,
+html body main form label.form-label {
+  display: flex; align-items: center; gap: 6px;
+  min-height: 22px; margin: 0 0 8px;
+  font-size: 13.5px; font-weight: 600; line-height: 1.2; color: var(--ui-text);
+  white-space: nowrap;
+}
+html body main form .form-label .text-danger { font-weight: 700; }
+html body main form .form-text { margin: 6px 0 0; font-size: 12.5px; color: var(--ui-muted); }
+
+/* the boxes */
+html body main form .form-control,
+html body main form .form-select,
+html body main form input[type="text"], html body main form input[type="search"], html body main form input[type="email"],
+html body main form input[type="password"], html body main form input[type="date"], html body main form input[type="time"],
+html body main form input[type="datetime-local"], html body main form input[type="number"], html body main form input[type="tel"],
+html body main form select {
+  height: 46px !important; min-height: 46px !important;
+  padding: 0 14px !important;
+  border: 1px solid var(--ui-border) !important;
+  border-radius: 12px !important;
+  background-color: var(--ui-surface-alt) !important;
+  color: var(--ui-text) !important;
+  font-size: 14.5px !important; line-height: 1.2 !important;
+  box-shadow: none !important;
+  transition: border-color .15s, background-color .15s, box-shadow .15s;
+}
+html body main form .form-select, html body main form select { padding-right: 38px !important; }
+html body main form textarea, html body main form textarea.form-control {
+  height: auto !important; min-height: 112px !important;
+  padding: 12px 14px !important;
+  border: 1px solid var(--ui-border) !important; border-radius: 12px !important;
+  background-color: var(--ui-surface-alt) !important; color: var(--ui-text) !important;
+  font-size: 14.5px !important; line-height: 1.5 !important; resize: vertical;
+}
+html body main form .form-control:hover, html body main form .form-select:hover, html body main form textarea:hover { border-color: var(--ui-tint-border) !important; }
+html body main form .form-control:focus, html body main form .form-select:focus,
+html body main form input:focus, html body main form select:focus, html body main form textarea:focus {
+  background-color: var(--ui-surface) !important;
+  border-color: var(--ui-accent) !important;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--ui-accent) 16%, transparent) !important;
+}
+html body main form .form-control:disabled, html body main form .form-control[readonly],
+html body main form input:disabled, html body main form select:disabled {
+  background-color: color-mix(in srgb, var(--ui-text) 6%, var(--ui-surface)) !important;
+  color: var(--ui-muted) !important; cursor: not-allowed; opacity: 1;
+}
+
+/* Enabled fields must look editable; only disabled/readonly fields are muted. */
+html body main form .form-control:not(:disabled):not([readonly]),
+html body main form input:not(:disabled):not([readonly]),
+html body main form select:not(:disabled):not([readonly]),
+html body main form textarea:not(:disabled):not([readonly]) {
+  background-color: var(--ui-surface) !important;
+  color: var(--ui-text) !important;
+  cursor: text;
+}
+
+html body main form .form-control:disabled,
+html body main form input:disabled,
+html body main form select:disabled,
+html body main form textarea:disabled,
+html body main form .form-control[readonly],
+html body main form input[readonly],
+html body main form textarea[readonly] {
+  background-color: color-mix(in srgb, var(--ui-text) 7%, var(--ui-surface)) !important;
+  color: var(--ui-muted) !important;
+  cursor: not-allowed;
+  opacity: 1;
+}
+html body main form input[type="file"].form-control { padding: 7px 10px !important; }
+html body main form input[type="file"]::file-selector-button {
+  height: 30px; margin-right: 12px; padding: 0 14px; border: 0; border-radius: 8px;
+  background: var(--ui-tint); color: var(--ui-accent); font-weight: 600; cursor: pointer;
+}
+html body main form input[type="color"] { padding: 4px !important; }
+html body main form input[type="checkbox"], html body main form input[type="radio"] {
+  width: 18px; height: 18px; min-height: 0 !important; accent-color: var(--ui-accent);
+}
+html body main form input[type="checkbox"].form-check-input, html body main form input[type="radio"].form-check-input {
+  padding: 0 !important; border-radius: 5px !important; background-color: var(--ui-surface) !important;
+}
+html body main form .form-check-input:checked { background-color: var(--ui-accent) !important; border-color: var(--ui-accent) !important; }
+
+/* name row: First | Middle (+ "No Middle Name" on the label line) | Last - all three boxes line up */
+html body main .name-label-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 22px; margin: 0 0 8px; }
+html body main .name-label-row .form-label { margin: 0; min-height: 0; }
+html body main .name-label-row .form-check { display: flex; align-items: center; gap: 6px; margin: 0; padding: 0; min-height: 0; }
+html body main .name-label-row .form-check-input { float: none; margin: 0; }
+html body main .name-label-row .form-check-label { margin: 0; font-size: 12.5px; font-weight: 600; color: var(--ui-muted); cursor: pointer; white-space: nowrap; }
+
+/* sub-sections inside a card (e.g. "In Case of Emergency") */
+html body main [class*="-emergency"], html body main fieldset {
+  border: 1px solid var(--ui-border-soft); border-radius: 16px; background: var(--ui-surface-alt);
+}
+
+/* calendar form: labels wrap their boxes */
+html body main .event-form label { display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; font-weight: 600; color: var(--ui-text); }
+html body main .event-form input, html body main .event-form select, html body main .event-form textarea {
+  border: 1px solid var(--ui-border); border-radius: 12px; background: var(--ui-surface-alt); color: var(--ui-text); font-size: 14.5px; padding: 0 14px;
+}
+html body main .event-form input, html body main .event-form select { height: 46px; }
+html body main .event-form textarea { padding: 12px 14px; min-height: 112px; }
+html body main .event-form input:focus, html body main .event-form select:focus, html body main .event-form textarea:focus {
+  background: var(--ui-surface); border-color: var(--ui-accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--ui-accent) 16%, transparent); outline: 0;
+}
+
+@media (max-width: 767.98px) {
+  html body main [class*="-form-card-header"] { padding: 16px 18px; }
+  html body main [class*="-form-card-body"] { padding: 20px 18px; }
+}
+
+
+/* ---------- 5. Cards, tables, badges, alerts ---------------------------------- */
+html body .card, html body .ui-card, html body .table-panel {
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius-lg);
+  box-shadow: var(--ui-shadow);
+}
+
+html body .table { --bs-table-bg: transparent; --bs-table-color: var(--ui-text); --bs-table-hover-bg: var(--ui-tint-soft); color: var(--ui-text); }
+html body .table > :not(caption) > * > * { border-bottom-color: var(--ui-border-soft); background-color: transparent; }
+html body .table thead th {
+  background: var(--ui-surface-alt);
+  color: var(--ui-muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--ui-border);
+}
+html body .table tbody tr:hover > * { background-color: var(--ui-tint-soft); }
+
+/* pills / badges: accent-tinted by default */
+html body .ui-pill, html body .badge:not(.bg-danger):not(.bg-warning):not(.bg-success):not(.bg-secondary):not(.status-published):not(.status-draft):not(.status-archived) {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--ui-tint);
+  color: var(--ui-accent);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* status badges (Bootstrap colour utilities mapped to ONE soft style) */
+html body .badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 5px 10px; border-radius: 999px !important;
+  font-size: 12px; font-weight: 600; line-height: 1.2; border: 1px solid transparent;
+}
+html body .badge.bg-primary, html body .badge.text-bg-primary {
+  background: var(--ui-tint) !important; color: var(--ui-accent) !important; border-color: var(--ui-tint-border);
+}
+html body .badge.bg-success, html body .badge.text-bg-success {
+  background: color-mix(in srgb, var(--ui-success) 13%, var(--ui-surface)) !important; color: #146c43 !important;
+  border-color: color-mix(in srgb, var(--ui-success) 30%, var(--ui-surface));
+}
+html body .badge.bg-warning, html body .badge.text-bg-warning {
+  background: color-mix(in srgb, #f59e0b 16%, var(--ui-surface)) !important; color: #8a5a00 !important;
+  border-color: color-mix(in srgb, #f59e0b 40%, var(--ui-surface));
+}
+html body .badge.bg-danger, html body .badge.text-bg-danger {
+  background: color-mix(in srgb, var(--ui-danger) 11%, var(--ui-surface)) !important; color: #c0293a !important;
+  border-color: color-mix(in srgb, var(--ui-danger) 32%, var(--ui-surface));
+}
+html body .badge.bg-secondary, html body .badge.text-bg-secondary {
+  background: var(--ui-surface-alt) !important; color: var(--ui-muted) !important; border-color: var(--ui-border);
+}
+
+html body .alert { border-radius: var(--ui-radius); border-width: 1px; font-size: 14px; }
+
+html body .modal-content { background: var(--ui-surface); color: var(--ui-text); border: 1px solid var(--ui-border); border-radius: var(--ui-radius-lg); }
+html body .dropdown-menu { background: var(--ui-surface); border: 1px solid var(--ui-border); border-radius: var(--ui-radius); }
+html body .pagination .page-link { border-radius: var(--ui-radius-sm); color: var(--ui-accent); background: var(--ui-surface); border-color: var(--ui-border); }
+html body .pagination .active > .page-link { background: var(--ui-accent); border-color: var(--ui-accent); color: var(--ui-on-accent); }
+
+
+/* ---------- 6. Page layout helpers (.ui-*) ------------------------------------ */
+.ui-page        { display: flex; flex-direction: column; gap: 24px; }
+.ui-page-narrow { max-width: 920px; margin-inline: auto; width: 100%; }
+
+.ui-page-head   { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px; }
+.ui-eyebrow     { margin: 0 0 6px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ui-accent); }
+.ui-title       { margin: 0; font-size: 28px; font-weight: 700; }
+.ui-subtitle    { margin: 6px 0 0; color: var(--ui-muted); font-size: 15px; }
+
+.ui-card-head   { padding: 20px 24px; border-bottom: 1px solid var(--ui-border-soft); }
+.ui-card-title  { margin: 0; font-size: 17px; font-weight: 700; }
+.ui-card-body   { padding: 24px; }
+.ui-card-foot   { padding: 16px 24px; border-top: 1px solid var(--ui-border-soft); display: flex; gap: 12px; flex-wrap: wrap; }
+
+.ui-stack       { display: flex; flex-direction: column; gap: 20px; }
+.ui-grid-2      { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+
+.ui-color-row   { display: flex; gap: 10px; align-items: center; }
+.ui-color-row input[type="color"] { width: 52px; height: var(--ui-control-h); border: 1px solid var(--ui-border); border-radius: var(--ui-radius-sm); background: var(--ui-surface); flex-shrink: 0; }
+.ui-color-row .form-control { max-width: 160px; font-family: ui-monospace, Consolas, monospace; text-transform: lowercase; }
+
+.theme-preview       { background: var(--ui-bg); border: 1px solid var(--ui-border); border-radius: var(--ui-radius); padding: 20px; }
+.theme-preview-card  { background: var(--ui-surface); border: 1px solid var(--ui-border); border-radius: var(--ui-radius); padding: 20px; color: var(--ui-text); }
+.theme-preview-card h3 { margin: 0 0 4px; font-size: 18px; color: var(--ui-text); }
+.theme-preview-card p  { margin: 0 0 16px; color: var(--ui-muted); font-size: 14px; }
+.theme-preview-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+
+@media (max-width: 900px) {
+  .ui-grid-2 { grid-template-columns: 1fr; }
+  html body > main.container-fluid { padding: 20px 16px 40px; }
+  .ui-title { font-size: 24px; }
+}
+
+
+/* ---------- 7. Boards -------------------------------------------------------------- */
+
+/* Calendar */
+html body .calendar-grid .calendar-day.today { border: 2px solid var(--ui-accent) !important; background: var(--ui-tint-soft) !important; }
+html body .calendar-grid .calendar-day.today .day-number { background: var(--ui-accent) !important; color: var(--ui-on-accent) !important; border-radius: 50% !important; }
+html body .calendar-shell .round-arrow {
+  background: var(--ui-surface) !important; border: 1px solid var(--ui-border) !important; color: var(--ui-text) !important;
+}
+html body .calendar-shell .round-arrow:hover { background: var(--ui-accent) !important; color: var(--ui-on-accent) !important; border-color: var(--ui-accent) !important; }
